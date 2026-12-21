@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Outroom — puzzle 3D con la palla | iPhone e Android</title>
+  <meta name="description" content="Fai rotolare una palla su pavimenti, muri e soffitti. Prendi le chiavi, evita le trappole, apri l'uscita. Gratis su iPhone e Android.">
+  <meta name="theme-color" content="#1c1a24">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Outroom — Rotola su ogni muro. Trova l'uscita.">
+  <meta property="og:description" content="Un puzzle 3D dove la gravità ti segue. 11 stanze, oltre 100 livelli. Gratis su iPhone e Android.">
+  <meta property="og:image" content="https://hebiii994.github.io/outroom/img/og.jpg">
+  <meta property="og:url" content="https://hebiii994.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-itunes-app" content="app-id=6836490755">
+  <link rel="icon" type="image/png" href="outroom/img/icon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <style>
+    :root {
+      --bg: #1c1a24; --card: #262331; --text: #f4f1fa; --muted: #b9b3c7;
+      --accent: #ffcf4a; --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 17px/1.5 ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    a { color: var(--accent); }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    header.hero { position: relative; text-align: center; }
+    header.hero img.key { display: block; width: 100%; max-height: 420px; object-fit: cover; }
+    .lang { position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; }
+    .lang button {
+      background: rgba(0,0,0,.45); color: #fff; border: 1px solid rgba(255,255,255,.25);
+      border-radius: 99px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer;
+    }
+    .lang button[aria-pressed="true"] { background: #fff; color: #000; }
+    .intro { text-align: center; padding: 28px 0 8px; }
+    .intro img.icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 6px 24px rgba(0,0,0,.4); }
+    h1 { font-size: 30px; line-height: 1.15; margin: 14px 0 6px; }
+    .tag { color: var(--muted); margin: 0 auto 22px; max-width: 34rem; }
+    .stores { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .store {
+      display: inline-flex; align-items: center; gap: 10px; min-width: 230px; justify-content: center;
+      padding: 14px 22px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 18px;
+      background: var(--card); color: var(--text); border: 2px solid #3a3648;
+    }
+    .store svg { width: 24px; height: 24px; flex: none; }
+    .store.primary { background: var(--accent); color: #1b1300; border-color: var(--accent); order: -1; }
+    .free { color: var(--muted); font-size: 14px; margin-top: 10px; }
+    section { padding: 36px 0 8px; }
+    h2 { font-size: 22px; text-align: center; margin: 0 0 18px; }
+    .media { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 16px; }
+    .media > * { flex: none; width: 220px; scroll-snap-align: center; }
+    .media video, .media img { width: 220px; aspect-ratio: 1320 / 2868; object-fit: cover; border-radius: var(--radius); background: #000; display: block; }
+    @media (min-width: 900px) { .media { justify-content: center; } }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .feature { background: var(--card); border-radius: var(--radius); padding: 18px 20px; }
+    .feature b { display: block; font-size: 18px; margin-bottom: 4px; }
+    .feature p { margin: 0; color: var(--muted); }
+    .story { max-width: 40rem; margin: 0 auto; text-align: center; color: var(--muted); }
+    .cta { text-align: center; padding: 40px 0 20px; }
+    footer { text-align: center; color: var(--muted); font-size: 14px; padding: 28px 20px 48px; }
+    footer a { color: var(--muted); }
+    html[lang="it"] [data-l="en"], html[lang="en"] [data-l="it"] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <img class="key" data-l="it" src="outroom/img/header_it.jpg" alt="Outroom — Rotola su ogni muro. Trova l'uscita.">
+    <img class="key" data-l="en" src="outroom/img/header_en.jpg" alt="Outroom — Roll every wall. Find the exit.">
+    <div class="lang">
+      <button type="button" data-set="it">IT</button>
+      <button type="button" data-set="en">EN</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <img class="icon" src="outroom/img/icon.png" alt="" width="96" height="96">
+      <h1 data-l="it">Ogni stanza nasconde un mondo.</h1>
+      <h1 data-l="en">Every room hides a world.</h1>
+      <p class="tag" data-l="it">Diventa piccolissimo, sali su una palla e attraversalo. Fai rotolare la palla su pavimenti, muri e soffitti: prendi le chiavi, evita le trappole, apri l'uscita.</p>
+      <p class="tag" data-l="en">Shrink down, hop on a ball and roll through it. Roll across floors, walls and ceilings: grab the keys, dodge the traps, open the exit.</p>
+      <div class="stores">
+        <a class="store" id="ios" href="https://apps.apple.com/app/id6836490755">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.5zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.55 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.57-1.23z"/></svg>
+          <span data-l="it">Scarica su App Store</span><span data-l="en">Get it on the App Store</span>
+        </a>
+        <a class="store" id="android" href="https://play.google.com/store/apps/details?id=hebiii.rollpuzzle">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.1 2.3c-.2.2-.3.6-.3 1v17.4c0 .4.1.8.3 1l9.6-9.7zM14.8 13.1l2.9 2.9-11.6 6.6c-.4.2-.8.3-1.1.2zm4.2-4 3 1.7c.9.5.9 1.4 0 1.9l-3.1 1.8-3.1-3.1 3.2-2.3zM5 1.2c.3-.1.7 0 1.1.2l11.6 6.6-2.9 2.9z"/></svg>
+          <span data-l="it">Disponibile su Google Play</span><span data-l="en">Get it on Google Play</span>
+        </a>
+      </div>
+      <p class="free" data-l="it">Gratis · iPhone, iPad e Android · niente pubblicità obbligatorie</p>
+      <p class="free" data-l="en">Free · iPhone, iPad and Android · no forced ads</p>
+    </div>
+
+    <section>
+      <h2 data-l="it">Guardalo in azione</h2>
+      <h2 data-l="en">See it in action</h2>
+      <div class="media">
+        <video src="outroom/img/trailer.mp4" poster="outroom/img/poster.jpg" controls muted playsinline preload="none" aria-label="Trailer"></video>
+        <img data-l="it" src="outroom/img/it_01_home.jpg" alt="Ogni stanza nasconde un mondo" loading="lazy">
+        <img data-l="it" src="outroom/img/it_02_bathroom.jpg" alt="Rotola sui muri e sui soffitti" loading="lazy">
+        <img data-l="it" src="outroom/img/it_03_kitchen.jpg" alt="Pavimenti che crollano sotto di te" loading="lazy">
+        <img data-l="it" src="outroom/img/it_04_attic.jpg" alt="Trova le chiavi, apri l'uscita" loading="lazy">
+        <img data-l="it" src="outroom/img/it_05_bedroom.jpg" alt="11 stanze, oltre 100 livelli" loading="lazy">
+        <img data-l="it" src="outroom/img/it_06_shop.jpg" alt="Decine di palle e scie" loading="lazy">
+        <img data-l="en" src="outroom/img/en_01_home.jpg" alt="Every room hides a world" loading="lazy">
+        <img data-l="en" src="outroom/img/en_02_bathroom.jpg" alt="Roll up walls and across ceilings" loading="lazy">
+        <img data-l="en" src="outroom/img/en_03_kitchen.jpg" alt="Floors that crack under you" loading="lazy">
+        <img data-l="en" src="outroom/img/en_04_attic.jpg" alt="Find the keys, open the exit" loading="lazy">
+        <img data-l="en" src="outroom/img/en_05_bedroom.jpg" alt="11 rooms, over 100 levels" loading="lazy">
+        <img data-l="en" src="outroom/img/en_06_shop.jpg" alt="Dozens of balls and trails" loading="lazy">
+      </div>
+    </section>
+
+    <section>
+      <div class="features">
+        <div class="feature" data-l="it"><b>La gravità ti segue</b><p>Superi un bordo e resti attaccato al muro. Continui e sei sul soffitto. Ogni lato è una possibile via d'uscita.</p></div>
+        <div class="feature" data-l="it"><b>11 stanze, oltre 100 livelli</b><p>Dalla cameretta in disordine al casinò scintillante, passando per cucina, soffitta, laboratorio di chimica e casa di notte.</p></div>
+        <div class="feature" data-l="it"><b>Ogni mondo ha i suoi trucchi</b><p>Blocchi che crollano, ghiaccio, piastre roventi, casse che ti sparano via a ritmo di musica, leve e ponti di luce.</p></div>
+        <div class="feature" data-l="it"><b>Sfida gli amici</b><p>Classifiche, trofei e sfide con Game Center. Su iPhone Duo pieghi il telefono e il livello si piega con te.</p></div>
+        <div class="feature" data-l="en"><b>Gravity follows you</b><p>Roll off an edge and you stick to the wall. Keep going and you're on the ceiling. Every side is a possible way out.</p></div>
+        <div class="feature" data-l="en"><b>11 rooms, 100+ levels</b><p>From a messy bedroom to a glittering casino, through a kitchen, a dusty attic, a chemistry lab and a haunted night house.</p></div>
+        <div class="feature" data-l="en"><b>Every world has its tricks</b><p>Crumbling blocks, slippery ice, hot plates, speakers that blast you away to the beat, levers and light bridges.</p></div>
+        <div class="feature" data-l="en"><b>Challenge your friends</b><p>Leaderboards, trophies and challenges with Game Center. On iPhone Duo, fold the phone and the level folds with you.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-l="it">Fatto da una persona sola</h2>
+      <h2 data-l="en">Made by one person</h2>
+      <p class="story" data-l="it">Outroom è un gioco indipendente, ideato e sviluppato in Italia da Salvatore Guglielmini. Se ti piace, la cosa che aiuta di più è lasciare una valutazione sullo store e farlo provare a un amico.</p>
+      <p class="story" data-l="en">Outroom is an indie game, designed and built in Italy by Salvatore Guglielmini. If you enjoy it, the best way to help is a rating on the store and telling a friend.</p>
+    </section>
+
+    <div class="cta">
+      <div class="stores">
+        <a class="store" data-store="ios" href="https://apps.apple.com/app/id6836490755"><span data-l="it">App Store</span><span data-l="en">App Store</span></a>
+        <a class="store" data-store="android" href="https://play.google.com/store/apps/details?id=hebiii.rollpuzzle"><span data-l="it">Google Play</span><span data-l="en">Google Play</span></a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <a href="outroom-privacy/" data-l="it">Privacy</a><a href="outroom-privacy/" data-l="en">Privacy policy</a>
+    · © 2026 Salvatore Guglielmini
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var q = new URLSearchParams(location.search).get('lang');
+      var lang = q === 'it' || q === 'en' ? q : ((navigator.language || 'en').toLowerCase().indexOf('it') === 0 ? 'it' : 'en');
+      function set(l) {
+        root.lang = l;
+        document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
+      }
+      document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.set); }); });
+      set(lang);
+      // Mette in evidenza lo store giusto per il telefono di chi visita.
+      var ua = navigator.userAgent || '';
+      var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/.test(ua);
+      var pick = isAndroid ? 'android' : isIOS ? 'ios' : null;
+      if (pick) {
+        document.getElementById(pick).classList.add('primary');
+        document.querySelector('[data-store="' + pick + '"]').classList.add('primary');
+      }
+    })();
+  </script>
+</body>
+</html>
